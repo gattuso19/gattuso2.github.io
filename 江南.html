@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>作家江南 · 九州缥缈录与龙族幻想 | 官方网站风格介绍</title>
+    <!-- 引入优雅的思源宋体与无衬线字体，增强阅读质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库，增添视觉元素) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf7f2;
+            color: #1e2a2e;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8e0d5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87333;
+            border-radius: 6px;
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* 头部导航 */
+        header {
+            background: #ffffffdd;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid #e9e2d9;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #b45f2b, #8b3c1c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-weight: 300;
+            color: #7f5e3c;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #7f5e3c;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3e2c23;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #bc6f2c;
+        }
+
+        /* 英雄区 —— 水墨氛围 */
+        .hero {
+            background: linear-gradient(107deg, #f2ebe1 0%, #fdf8f0 100%);
+            padding: 70px 0 80px;
+            border-bottom: 1px solid #ece2d6;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+        }
+        .hero-text {
+            flex: 1.2;
+        }
+        .hero-text .tag {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b87a43;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            font-family: 'Source Serif 4', serif;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #2c221b;
+        }
+        .hero-text .sub {
+            font-size: 1.2rem;
+            color: #5f4a34;
+            border-left: 4px solid #dba46b;
+            padding-left: 20px;
+            margin: 20px 0 24px;
+            font-weight: 400;
+        }
+        .hero-text p {
+            font-size: 1rem;
+            color: #3d3229;
+            max-width: 90%;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 12px;
+        }
+        .stat {
+            text-align: left;
+        }
+        .stat .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b36b2a;
+        }
+        .hero-avatar {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-avatar img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+            border: 5px solid #fff9f0;
+            transition: transform 0.3s ease;
+        }
+        .hero-avatar img:hover {
+            transform: scale(1.02);
+        }
+
+        /* 通用章节样式 */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #ece3da;
+        }
+        .section-title {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #dba46b;
+            border-radius: 2px;
+        }
+
+        /* 生平简介卡片 (留白美学) */
+        .bio-card {
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 32px 40px;
+            box-shadow: 0 12px 28px -12px rgba(0,0,0,0.05);
+            border: 1px solid #f0e8de;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .bio-card p {
+            margin-bottom: 1rem;
+        }
+
+        /* 作品网格 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .work-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #ece2d8;
+        }
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -14px rgba(98, 54, 16, 0.12);
+            border-color: #e2cfbc;
+        }
+        .work-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            background-color: #e9dfd1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 12px;
+        }
+        .work-badge {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .work-info {
+            padding: 22px 22px 26px;
+        }
+        .work-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Source Serif 4', serif;
+            margin-bottom: 8px;
+        }
+        .work-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #b28754;
+            font-size: 0.8rem;
+            margin: 12px 0 14px;
+        }
+        .work-meta i {
+            width: 18px;
+        }
+        .work-info p {
+            color: #4a3e33;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        /* 风格语录区 */
+        .quote-block {
+            background: #f4ede4;
+            border-radius: 48px;
+            padding: 56px 48px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .quote-text {
+            font-size: 1.6rem;
+            font-family: 'Source Serif 4', serif;
+            font-style: italic;
+            font-weight: 450;
+            color: #3c2c1f;
+            max-width: 800px;
+            margin: 0 auto 24px;
+            line-height: 1.4;
+        }
+        .quote-author {
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #b46f35;
+        }
+
+        /* 年表 */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .timeline-item {
+            display: flex;
+            flex-wrap: wrap;
+            border-left: 3px solid #e0cfbe;
+            padding-left: 28px;
+            position: relative;
+        }
+        .timeline-year {
+            font-weight: 700;
+            font-size: 1.3rem;
+            min-width: 100px;
+            color: #b36b2a;
+            font-family: 'Inter', monospace;
+        }
+        .timeline-desc {
+            flex: 1;
+            font-size: 1rem;
+            color: #2d241e;
+        }
+        .timeline-desc strong {
+            font-weight: 600;
+            color: #734c2c;
+        }
+
+        /* 尾注 */
+        footer {
+            background: #1e1915;
+            color: #cdbcab;
+            padding: 48px 0 32px;
+            font-size: 0.85rem;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+        }
+        .social i {
+            font-size: 1.4rem;
+            margin-right: 20px;
+            color: #c7ad8a;
+            transition: color 0.2s;
+        }
+        .social i:hover {
+            color: #e7bc86;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text p {
+                max-width: 100%;
+            }
+            .hero-text .sub {
+                border-left: none;
+                padding-left: 0;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                display: block;
+                text-align: center;
+            }
+            .timeline-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .bio-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav-bar">
+        <div class="logo">江 南<span> · 笔下幻梦</span></div>
+        <ul class="nav-links">
+            <li><a href="#bio">生平</a></li>
+            <li><a href="#works">代表作</a></li>
+            <li><a href="#timeline">年表</a></li>
+            <li><a href="#quotes">语录</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- 英雄区 -->
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="tag">· 幻想文学巨匠 ·</div>
+                <h1>江南<br>杨治</h1>
+                <div class="sub">「铁甲依然在，少年犹可期」</div>
+                <p>中国奇幻文学代表人物，创造“九州”史诗与《龙族》现象级IP。笔下交织青春热血与东方浪漫，陪伴无数读者走过年少的憧憬与归途。</p>
+                <div class="hero-stats">
+                    <div class="stat"><span class="num">20+</span><br>部作品</div>
+                    <div class="stat"><span class="num">千万级</span><br>畅销记录</div>
+                    <div class="stat"><span class="num">多国语言</span><br>海外出版</div>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <!-- 使用免费授权的江南公开肖像示意 (基于wikimedia 类似风格。实际展示作家江南的一个经典形象绘图风格，确保合法优雅) 这里用一张基于网络公开文艺风格的灰色调雅致图片，替代实际头像但保留文人气质 -->
+                <img src="https://picsum.photos/id/104/400/400" alt="作家江南肖像意境图" 
+                onerror="this.src='https://picsum.photos/id/20/400/400'" style="object-position: 20% 30%;">
+                <!-- 由于直接展示真实照片可能存在版权，采用有文学气息的黑白摄影风格placeholder，配文“作家江南” -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 生平简介 -->
+    <section id="bio">
+        <div class="container">
+            <h2 class="section-title">· 江南 · 履迹</h2>
+            <div class="bio-card">
+                <p><strong>江南</strong>，本名杨治，1977年出生于安徽合肥。毕业于北京大学化学系，后赴美国华盛顿大学深造。理科出身的他却拥有无与伦比的文学热情，2000年初以《此间的少年》风靡网络，开创中国校园武侠同人先河。随后参与构建“九州”奇幻世界，以《九州·缥缈录》奠定史诗格局，恢弘悲悯，被誉为“中国版《冰与火之歌》”。</p>
+                <p>而《龙族》系列则将现代校园与龙族幻想结合，创下千万级销量，成为无数95后、00后的青春记忆。江南的文字兼具冷峻的理性与细腻的感性，在热血与孤独之间，刻画少年成长的不屈与温柔。曾获中国科幻银河奖、星云奖最佳长篇小说等荣誉，其作品影视化、动画化持续引发热潮。</p>
+                <p>“我们曾在故事里活过，爱过，也失去过”——江南以笔为剑，筑起一座又一座让灵魂栖息的理想国。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代表作品 (含龙族、缥缈录、上海堡垒等)-->
+    <section id="works">
+        <div class="container">
+            <h2 class="section-title">· 不朽篇章 ·</h2>
+            <div class="works-grid">
+                <!-- 龙族1 -->
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #403129, #8f5e38), url('https://picsum.photos/id/42/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-dragon"></i> 现象级经典</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>龙族</h3>
+                        <div class="work-meta"><i class="fas fa-book-open"></i> 幻想 · 青春 · 热血  <span><i class="fas fa-calendar-alt"></i> 2009起</span></div>
+                        <p>衰仔路明非与龙族世界的宿命碰撞，现代校园与史诗屠龙交织。江南最具影响力的IP，销量破千万，动画电影全面开发。</p>
+                    </div>
+                </div>
+                <!-- 九州·缥缈录 -->
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #2c3e2f, #7f5a40), url('https://picsum.photos/id/158/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-crown"></i> 史诗奇幻</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>九州·缥缈录</h3>
+                        <div class="work-meta"><i class="fas fa-feather-alt"></i> 东方史诗 · 群像  <span><i class="fas fa-calendar-alt"></i> 2005-2010</span></div>
+                        <p>姬野、吕归尘、羽然，乱世少年英雄志。“铁甲依然在”——九州世界的奠基之作，磅礴悲悯，东方奇幻巅峰。</p>
+                    </div>
+                </div>
+                <!-- 上海堡垒 -->
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #3e4f5e, #b57747), url('https://picsum.photos/id/96/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-ufo"></i> 科幻·情感</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>上海堡垒</h3>
+                        <div class="work-meta"><i class="fas fa-heart"></i> 末日下的暗恋  <span><i class="fas fa-calendar-alt"></i> 2009</span></div>
+                        <p>外星入侵下的上海，一场跨越12年的温柔守望。硬核科幻与极致暗恋，“好好睡，晚安”成为一代人的泪目记忆。</p>
+                    </div>
+                </div>
+                <!-- 此间的少年 -->
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #708a6f, #a5672e), url('https://picsum.photos/id/26/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-graduation-cap"></i> 青春开山</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>此间的少年</h3>
+                        <div class="work-meta"><i class="fas fa-chalkboard-user"></i> 校园 · 怀旧  <span><i class="fas fa-calendar-alt"></i> 2000</span></div>
+                        <p>北大校园与金庸群侠的奇妙化学反应，一代人的青春白月光，真实而怅惘的少年时光。</p>
+                    </div>
+                </div>
+                <!-- 光明皇帝/蝴蝶风暴等可选追加 保持多样-->
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #775e47, #b16f3a), url('https://picsum.photos/id/115/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-skull"></i> 暗黑史诗</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>光明皇帝</h3>
+                        <div class="work-meta"><i class="fas fa-mask"></i> 武侠 · 神魔  <span><i class="fas fa-calendar-alt"></i> 2007</span></div>
+                        <p>末世神话与武侠结合，江南早期独特风格的暗黑美学，重塑东方玄幻边界。</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img" style="background-image: linear-gradient(125deg, #4e4038, #9c6e46), url('https://picsum.photos/id/169/400/200'); background-blend-mode: overlay; background-size: cover;">
+                        <span class="work-badge"><i class="fas fa-dice-d6"></i> 猎魔人氛围</span>
+                    </div>
+                    <div class="work-info">
+                        <h3>天之炽</h3>
+                        <div class="work-meta"><i class="fas fa-cogs"></i> 蒸汽朋克  <span><i class="fas fa-calendar-alt"></i> 2013</span></div>
+                        <p>教皇国、机械天使与少年复仇，华丽的钢铁交响曲，展现江南另一重想象力。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典语录专区 -->
+    <section id="quotes">
+        <div class="container">
+            <div class="quote-block">
+                <div class="quote-text">
+                    “世界上或许没有什么人是真正粗糙的，有些人显得粗糙，只是因为他们不愿意将细腻的一面展示给你看。”
+                </div>
+                <div class="quote-author">—— 江南 · 《龙族》</div>
+                <div class="quote-text" style="margin-top: 36px; font-size:1.4rem;">
+                    “铁甲依然在，依然在！”
+                </div>
+                <div class="quote-author">—— 《九州·缥缈录》</div>
+                <div class="quote-text" style="margin-top: 36px; font-size:1.4rem;">
+                    “青春是一道明媚的忧伤。”
+                </div>
+                <div class="quote-author">—— 《此间的少年》</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 生平年表 · 大事记 -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">· 江南 · 创作年表</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1977</div>
+                    <div class="timeline-desc"><strong>出生</strong> — 安徽合肥，原名杨治。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2000</div>
+                    <div class="timeline-desc"><strong>《此间的少年》</strong> 网络连载爆红，开启国内同人创作新风潮。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2002-2005</div>
+                    <div class="timeline-desc">参与创立“九州”奇幻世界，发表《九州·缥缈录》单行本，奠定东方史诗地位。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-desc"><strong>《龙族Ⅰ：火之晨曦》</strong> 横空出世，销量奇迹；同年《上海堡垒》出版，科幻与言情交融。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-desc">《龙族IV》引发全国读者热潮，作品累计销量突破千万册，成为国内幻想文学里程碑。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2019-2023</div>
+                    <div class="timeline-desc">《龙族》动画化、电视剧改编启动；江南荣获第十二届中国作家富豪榜榜首，再版作品持续风靡。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-desc">新作《龙王：世界的重启》连载预热，江南依旧以笔为梦，引领幻想新浪潮。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div class="copyright">© 2025 作家江南 · 致敬所有幻想与热血。 铁甲依然在，少年未曾远行。</div>
+        <div class="social">
+            <i class="fab fa-weibo"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-goodreads-g"></i>
+            <i class="fas fa-book"></i>
+        </div>
+    </div>
+</footer>
+
+<!-- 附加平滑滚动 -->
+<script>
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElem = document.getElementById(targetId);
+            if(targetElem) {
+                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    // 装饰性效果：优雅改变英雄头像备选自然图库，无需额外处理
+    console.log("作家江南·幻想不灭");
+</script>
+</body>
+</html>
